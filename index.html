@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET English Paper-1 - Part 3</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fffde7; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #fbc02d, #f57f17); color: #333; padding: 25px; text-align: center; }
+        .timer-bar { background: #fff9c4; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fff176; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #fbc02d; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fffde7; border-color: #fbc02d; }
+        #submit-btn { width: 100%; padding: 15px; background: #fbc02d; color: #333; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #fbc02d; color: #333; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #fff9c4; border-radius: 5px; font-size: 0.95rem; color: #af6000; border: 1px dashed #fbc02d; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #fbc02d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET English Paper-1: Part 3</h1>
+        <p>Tenses - I (Present and Past Tenses)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #f57f17; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Performance Summary</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The sun ____ in the east. (General Truth)", options: ["rise", "rises", "rising", "rose"], correct: 1, exp: "Simple Present is used for universal truths. Subject (Sun) is singular, so we add 's'. | నిత్యసత్యాలకు Simple Present వాడతాము. కర్త ఏకవచనం కాబట్టి 'rises' వస్తుంది." },
+        { q: "2. I ____ my homework yesterday.", options: ["finish", "finishing", "finished", "have finished"], correct: 2, exp: "For completed actions in the past (yesterday), we use Simple Past (V2). | గడిచిపోయిన పనులకు (yesterday) Simple Past వాడతాము." },
+        { q: "3. Look! The boys ____ football now.", options: ["play", "are playing", "played", "is playing"], correct: 1, exp: "For actions happening right now, we use Present Continuous (am/is/are + V-ing). | ఇప్పుడు జరుగుతున్న పనులకు Present Continuous వాడతాము." },
+        { q: "4. She ____ coffee every morning.", options: ["drink", "drinks", "drank", "drinking"], correct: 1, exp: "Habitual actions take Simple Present. She (3rd person singular) takes 'drinks'. | అలవాటుగా చేసే పనులకు Simple Present వస్తుంది." },
+        { q: "5. He ____ a movie when I called him.", options: ["watch", "is watching", "was watching", "watched"], correct: 2, exp: "For an action that was going on at a specific time in the past, use Past Continuous. | గతంలో ఒక పని జరుగుతూ ఉన్నప్పుడు Past Continuous వాడతాము." },
+        { q: "6. I ____ already ____ my lunch.", options: ["have, eat", "have, eaten", "has, eaten", "had, eat"], correct: 1, exp: "Present Perfect (have/has + V3) is used for recently completed actions. | ఇప్పుడే పూర్తయిన పనులకు Present Perfect వాడతాము." },
+        { q: "7. It ____ since morning.", options: ["is raining", "has been raining", "rained", "rains"], correct: 1, exp: "For an action started in the past and still continuing, use Present Perfect Continuous. | గతంలో మొదలై ఇంకా జరుగుతున్న పనికి Present Perfect Continuous వాడాలి." },
+        { q: "8. They ____ to Hyderabad last week.", options: ["go", "gone", "went", "are going"], correct: 2, exp: "'Last week' indicates Simple Past (V2). | 'Last week' ఉంది కాబట్టి Simple Past (went) వస్తుంది." },
+        { q: "9. We ____ in this house since 2010.", options: ["live", "are living", "have been living", "lived"], correct: 2, exp: "Use Present Perfect Continuous with 'since' or 'for'. | 'Since/for' వచ్చినప్పుడు సాధారణంగా Present Perfect Continuous వాడతాము." },
+        { q: "10. While she ____, the bell rang.", options: ["cooks", "was cooking", "is cooking", "cooked"], correct: 1, exp: "Past Continuous is used for an interrupted past action. | గతంలో ఒక పని జరుగుతున్నప్పుడు మరొకటి జరిగితే మొదట దానికి Past Continuous వాడాలి." },
+        { q: "11. Water ____ at 100 degrees Celsius.", options: ["boil", "boils", "boiling", "boiled"], correct: 1, exp: "Scientific facts take Simple Present. | శాస్త్రీయ నిజాలకు Simple Present వస్తుంది." },
+        { q: "12. I ____ a letter now.", options: ["write", "wrote", "am writing", "is writing"], correct: 2, exp: "'Now' indicates Present Continuous. | 'Now' ఉంటే Present Continuous వాడాలి." },
+        { q: "13. The train ____ before I reached the station.", options: ["left", "has left", "had left", "was leaving"], correct: 2, exp: "When two past actions happen, the earlier one takes Past Perfect (had + V3). | గతంలో రెండు పనులు జరిగితే, మొదట జరిగిన దానికి Past Perfect వాడాలి." },
+        { q: "14. ____ you ____ the Taj Mahal?", options: ["Did, see", "Have, seen", "Has, seen", "Do, see"], correct: 1, exp: "Used to ask about life experiences. | అనుభవాల గురించి అడిగేటప్పుడు Present Perfect వాడతాము." },
+        { q: "15. He ____ not ____ to school yesterday.", options: ["did, went", "did, go", "does, go", "had, gone"], correct: 1, exp: "After 'did', always use base form (V1). | 'Did' తర్వాత ఎల్లప్పుడూ V1 (go) మాత్రమే రావాలి." },
+        { q: "16. Dogs ____ at strangers. (Habit)", options: ["bark", "barks", "barking", "barked"], correct: 0, exp: "Plural subject (Dogs) takes V1 without 's' in Simple Present. | బహువచన కర్తకు క్రియకు 's' చేరదు." },
+        { q: "17. When I was young, I ____ cricket.", options: ["play", "played", "was playing", "have played"], correct: 1, exp: "Past habits or states take Simple Past. | గతంలో అలవాట్లకు Simple Past వాడతాము." },
+        { q: "18. She ____ for two hours.", options: ["is sleeping", "has been sleeping", "sleeps", "slept"], correct: 1, exp: "'For two hours' indicates time duration (Present Perfect Continuous). | సమయం ఇచ్చినప్పుడు (for/since) ఈ టెన్స్ వాడతాము." },
+        { q: "19. My father ____ a new car last month.", options: ["buy", "buys", "bought", "has bought"], correct: 2, exp: "Last month = Simple Past (V2). | గత మాసం కాబట్టి Simple Past (bought) వస్తుంది." },
+        { q: "20. ____ she ____ English well?", options: ["Do, speak", "Does, speak", "Is, speaking", "Has, spoken"], correct: 1, exp: "Use 'Does' for 3rd person singular in Simple Present questions. | 'She' కి ప్రశ్నలో 'Does' వాడాలి." },
+        { q: "21. Don't disturb me, I ____.", options: ["study", "am studying", "studied", "have studied"], correct: 1, exp: "Indicates an action in progress now. | ప్రస్తుతం జరుగుతున్న పని." },
+        { q: "22. Honest people ____ the truth.", options: ["speak", "speaks", "speaking", "spoke"], correct: 0, exp: "Plural subject (people) takes V1. | బహువచన కర్తకు Simple Present లో V1 వస్తుంది." },
+        { q: "23. If I ____ a bird, I would fly.", options: ["am", "was", "were", "be"], correct: 2, exp: "In imaginary/unreal past conditions, we use 'were' for all subjects. | ఊహాజనిత వాక్యాలలో కర్త ఏదైనా 'were' వాడాలి." },
+        { q: "24. Birds ____ in the sky.", options: ["fly", "flies", "flying", "flew"], correct: 0, exp: "General fact with plural subject. | సాధారణ నిజం, బహువచన కర్త." },
+        { q: "25. He ____ (live) here since 1990.", options: ["lived", "is living", "has lived", "has been living"], correct: 3, exp: "Present Perfect Continuous for long durations starting in past. | గతంలో మొదలై ఇంకా కొనసాగుతున్నది." },
+        { q: "26. I ____ him two days ago.", options: ["meet", "met", "have met", "meeting"], correct: 1, exp: "Two days ago = Simple Past. | 'Ago' ఉంటే Simple Past (met) వాడాలి." },
+        { q: "27. They ____ their work just now.", options: ["finish", "finished", "have finished", "had finished"], correct: 2, exp: "'Just now' indicates Present Perfect. | 'Just now' ఉంటే Present Perfect వాడాలి." },
+        { q: "28. Columbus ____ America.", options: ["discover", "discovers", "discovered", "has discovered"], correct: 2, exp: "Historical facts take Simple Past. | చారిత్రక నిజాలకు Simple Past వాడతాము." },
+        { q: "29. My mother ____ (cook) food when the guests arrived.", options: ["cooks", "was cooking", "cooked", "is cooking"], correct: 1, exp: "Interrupted action in the past. | గతంలో జరుగుతూ ఉన్న పని." },
+        { q: "30. The earth ____ around the sun.", options: ["move", "moves", "moving", "moved"], correct: 1, exp: "Universal truth. | నిత్య సత్యం." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Rule / వివరణ:</strong> ${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
